@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: springwolf-asyncapi-demo
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: demo-consumer
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.example.demo.messaging"
+
+# Springwolf config: where to scan, app info, and server definition
+springwolf:
+  docket:
+    base-package: com.example.asyncapitest  # where your @KafkaListener / producer live
+    info:
+      title: ${spring.application.name}
+      version: 1.0.0
+      description: Demo app producing/consuming OrderCreated events
+    servers:
+      kafka:
+        protocol: kafka
+        host: ${spring.kafka.bootstrap-servers}
+  plugin:
+    kafka:
+      # Optionally document the default topic(s). You can also annotate per-handler.
+      topics:
+        - name: orders
+          description: "Order events topic"

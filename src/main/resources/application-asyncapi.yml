@@ -1,0 +1,14 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092  # value won’t matter; we won’t start
+    listener:
+      auto-startup: false              # <- do NOT start listener containers
+    admin:
+      auto-create: false               # <- do NOT create topics
+      fail-fast: false                 # <- and don’t fail if broker is down
+  main:
+    lazy-initialization: true          # optional: delay bean init (safer for docs-only)
+
+logging:
+  level:
+    org.apache.kafka: ERROR            # hide any remaining noise
